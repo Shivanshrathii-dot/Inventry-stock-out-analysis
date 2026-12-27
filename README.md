@@ -1,3 +1,4 @@
+
 # Inventory and Stock-Out Analysis
 
 An end-to-end retail inventory analytics, stock-out risk detection, reorder recommendation, SQLite database, Power BI preparation, and leak-free machine learning project built with Python.
@@ -241,3 +242,5 @@ All 8 clean star-schema CSVs are ready in `dataset/powerbi/`. Follow [reports/po
 | **Power BI Inventory KPIs** | Verified 8 CSV exports in `dataset/powerbi/`, complete DAX library (`powerbi/dax_measures.dax`), light theme (`powerbi/powerbi_theme.json`), and 4-page build guide (`powerbi/README.md`). Interactive equivalent live in Streamlit (`dashboard/app.py`). | **Exports/DAX/Guide Ready** *(Actual `.pbix` pending — Power BI Desktop unavailable)* |
 
 See [reports/hcl_requirements_verification.md](reports/hcl_requirements_verification.md) for the complete verification report.
+
+
