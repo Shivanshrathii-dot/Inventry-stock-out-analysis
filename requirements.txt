@@ -1,0 +1,19 @@
+# Core Data Processing & Scientific Computing
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+
+# Visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.3.0
+
+# Machine Learning & Model Persistence
+scikit-learn==1.10.0
+joblib==1.6.0
+
+# Interactive Web Dashboard
+streamlit==1.69.0
+
+# PDF Report Generation
+fpdf2==2.9.0

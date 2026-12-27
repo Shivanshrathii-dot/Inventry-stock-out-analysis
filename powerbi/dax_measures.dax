@@ -1,0 +1,145 @@
+// ============================================================================
+// Power BI DAX Measures — Inventory and Stock-Out Analysis (HCL Requirements)
+// Create a blank table named `_Measures` (Home -> Enter Data) and add each
+// measure below. Format hints are shown in comments.
+//
+// Currency note: Raw CSV has no currency symbol; formatted in INR (₹) for
+// portfolio presentation without FX conversion.
+// ============================================================================
+
+// --- PAGE 1: EXECUTIVE OVERVIEW ---
+
+Total Units Sold =
+SUM(fact_inventory[Units Sold])
+// Format: #,##0   | Expected full-dataset value: 9,975,582
+
+Total Revenue =
+SUM(fact_inventory[Revenue])
+// Format: ₹#,##0.00 | Expected full-dataset value: ₹494,971,502.82
+
+Total Inventory =
+SUM(fact_inventory[Inventory Level])
+// Format: #,##0   | Expected full-dataset sum: 20,063,748
+// (Note: For snapshot-day on-hand stock only, use [Latest Snapshot Inventory] below.)
+
+Avg Inventory =
+AVERAGE(fact_inventory[Inventory Level])
+// Format: #,##0.0 | Expected full-dataset value: 274.5
+
+High-Risk Records =
+CALCULATE(
+    COUNTROWS(fact_inventory),
+    fact_inventory[Stock-Out Risk] = "High Risk"
+)
+// Format: #,##0   | Expected full-dataset value: 2,588
+
+High-Risk Rate % =
+DIVIDE([High-Risk Records], COUNTROWS(fact_inventory), 0)
+// Format: 0.00%   | Expected full-dataset value: 3.54%
+
+Total Records =
+COUNTROWS(fact_inventory)
+// Format: #,##0   | Expected full-dataset value: 73,100
+
+Total Unique Products =
+DISTINCTCOUNT(dim_product[Product ID])
+// Format: #,##0   | Expected value: 20
+
+// --- PAGE 2: INVENTORY MONITORING ---
+
+Avg Demand Forecast Cleaned =
+AVERAGE(fact_inventory[Demand Forecast Cleaned])
+// Format: #,##0.0 | Expected full-dataset value: 141.5
+
+Avg Inventory Coverage =
+AVERAGE(fact_inventory[Inventory Coverage])
+// Format: #,##0.00 | Zero-forecast rows are BLANK (never negative/infinity)
+
+Latest Snapshot Date =
+MAX(fact_inventory[Date])
+// Format: YYYY-MM-DD | Expected value: 2024-01-01
+
+Latest Snapshot Inventory =
+CALCULATE(
+    SUM(fact_inventory[Inventory Level]),
+    fact_inventory[Date] = MAX(fact_inventory[Date])
+)
+// Format: #,##0   | Expected value (2024-01-01): 26,476
+
+// --- PAGE 3: REORDER MANAGEMENT ---
+// ASSUMPTIONS: LEAD_TIME_DAYS = 7, SERVICE_LEVEL_Z = 1.65 (NOT actual supplier data)
+
+Total Reorder Quantity =
+SUM(reorder_recommendations[Recommended Reorder Quantity])
+// Format: #,##0.00 | Expected value: 114,195.63
+
+Total Safety Stock =
+SUM(reorder_recommendations[Safety Stock])
+// Format: #,##0.00 | Expected value: 45,757.65
+
+Avg Safety Stock =
+AVERAGE(reorder_recommendations[Safety Stock])
+// Format: #,##0.00 | Expected value: 457.58
+
+Total Reorder Point =
+SUM(reorder_recommendations[Reorder Point])
+// Format: #,##0.00 | Expected value: 140,671.63
+
+Avg Reorder Point =
+AVERAGE(reorder_recommendations[Reorder Point])
+// Format: #,##0.00 | Expected value: 1,406.72
+
+Critical Priority Pairs =
+CALCULATE(
+    COUNTROWS(reorder_recommendations),
+    reorder_recommendations[Reorder Priority] = "Critical"
+)
+// Format: #,##0   | Expected value: 92
+
+Urgent Priority Pairs =
+CALCULATE(
+    COUNTROWS(reorder_recommendations),
+    reorder_recommendations[Reorder Priority] = "Urgent"
+)
+// Format: #,##0   | Expected value: 8
+
+// --- PAGE 4: DEMAND FORECASTING ---
+// HONEST RESULT: Selected leak-free next-day model (Linear Regression) has Test R² ≈ -0.0001
+
+Selected Model Name =
+CALCULATE(
+    VALUES(ml_model_metrics[Model]),
+    ml_model_metrics[Selected] = TRUE()
+)
+// Expected value: Linear Regression
+
+Selected Model MAE =
+CALCULATE(
+    MAX(ml_model_metrics[Test_MAE]),
+    ml_model_metrics[Selected] = TRUE()
+)
+// Format: 0.00    | Expected value: 88.54
+
+Selected Model RMSE =
+CALCULATE(
+    MAX(ml_model_metrics[Test_RMSE]),
+    ml_model_metrics[Selected] = TRUE()
+)
+// Format: 0.00    | Expected value: 108.13
+
+Selected Model R2 =
+CALCULATE(
+    MAX(ml_model_metrics[Test_R2]),
+    ml_model_metrics[Selected] = TRUE()
+)
+// Format: 0.0000  | Expected value: -0.0001
+
+Test Prediction MAE =
+AVERAGE(ml_test_predictions[Absolute Error])
+// Format: 0.00    | Expected value: 88.54
+
+Total Actual Units (Test) =
+SUM(ml_test_predictions[Actual Units Sold])
+
+Total Predicted Units (Test) =
+SUM(ml_test_predictions[Predicted Units Sold])

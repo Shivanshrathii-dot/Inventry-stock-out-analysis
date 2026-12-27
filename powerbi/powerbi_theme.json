@@ -1,0 +1,30 @@
+{
+  "name": "Inventory Stock-Out Light Theme",
+  "dataColors": [
+    "#1F4E79",
+    "#2E86AB",
+    "#4EA8DE",
+    "#E07A5F",
+    "#3D9970",
+    "#F0AD4E",
+    "#B91C1C",
+    "#64748B"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#1E293B",
+  "tableAccent": "#1F4E79",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F172A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#334155"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "color": "#1F4E79"
+    }
+  }
+}

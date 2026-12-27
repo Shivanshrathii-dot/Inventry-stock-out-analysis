@@ -1,0 +1,6 @@
+Model,Train_MAE,Train_RMSE,Train_R2,Test_MAE,Test_RMSE,Test_R2,Selected
+Naive Baseline (Train Mean),89.3262,109.2556,0.0,88.6796,108.1268,-0.0,False
+Naive Baseline (7-Day Rolling Mean),94.2381,116.7985,-0.1428,93.2194,115.4635,-0.1403,False
+Linear Regression,89.2834,109.2175,0.0007,88.5431,108.1297,-0.0001,True
+Random Forest,88.3805,108.1042,0.021,88.6826,108.1362,-0.0002,False
+Gradient Boosting,88.8033,108.6287,0.0114,88.6702,108.1906,-0.0012,False

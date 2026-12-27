@@ -1,0 +1,81 @@
+{
+  "task": "Next-day Units Sold prediction (day t predicted from history <= t-1 + calendar/scheduled flags)",
+  "forecast_horizon_days": 1,
+  "selected_model": "Linear Regression",
+  "selection_criterion": "Lowest Test RMSE (tie-breaker: lowest Test MAE) among ML models",
+  "selected_test_metrics": {
+    "MAE": 88.5431,
+    "RMSE": 108.1297,
+    "R2": -0.0001
+  },
+  "naive_train_mean_test_metrics": {
+    "MAE": 88.6796,
+    "RMSE": 108.1268,
+    "R2": -0.0
+  },
+  "train_global_mean_units": 136.6141,
+  "numeric_features": [
+    "Year",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "IsWeekend",
+    "Holiday/Promotion",
+    "sales_lag_1",
+    "sales_lag_7",
+    "sales_lag_14",
+    "sales_rolling_mean_7",
+    "sales_rolling_std_7",
+    "sales_rolling_mean_14",
+    "sales_rolling_mean_30",
+    "inv_lag_1",
+    "orders_lag_1",
+    "price_lag_1",
+    "discount_lag_1",
+    "comp_price_lag_1",
+    "price_diff_lag_1"
+  ],
+  "categorical_features": [
+    "Store ID",
+    "Product ID",
+    "Seasonality",
+    "weather_lag_1",
+    "category_lag_1",
+    "region_lag_1"
+  ],
+  "excluded_columns": [
+    "Category",
+    "Competitor Pricing",
+    "Demand Forecast",
+    "Demand Forecast Cleaned",
+    "Discount",
+    "Effective Price",
+    "Inventory Level",
+    "Negative Forecast Flag",
+    "Price",
+    "Region",
+    "Revenue",
+    "Units Ordered",
+    "Units Sold",
+    "Weather Condition"
+  ],
+  "train_rows": 56000,
+  "test_rows": 14100,
+  "train_dates": 560,
+  "test_dates": 141,
+  "train_date_range": [
+    "2022-01-31",
+    "2023-08-13"
+  ],
+  "test_date_range": [
+    "2023-08-14",
+    "2024-01-01"
+  ],
+  "warmup_rows_dropped": 3000,
+  "known_ahead_assumptions": [
+    "Calendar features (Year, Month, Day, DayOfWeek, IsWeekend) are deterministic for day t.",
+    "Holiday/Promotion is assumed to be known from the retail marketing/holiday calendar.",
+    "Seasonality is assumed to be known from the calendar season.",
+    "Inventory Level, Units Ordered, Price, Discount, Competitor Pricing, Weather Condition, Category, and Region are all lagged by 1 day (t-1) to prevent look-ahead leakage."
+  ]
+}
